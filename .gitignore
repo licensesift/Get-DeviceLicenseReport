@@ -1,0 +1,4 @@
+# Reports hold real names and devices. Never commit them.
+device-license-report-*/
+*.csv
+.DS_Store
