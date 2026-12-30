@@ -4,10 +4,6 @@ Joins Entra ID devices, Intune devices and Microsoft 365 licenses into one repor
 who has each device, how it is joined, whether that user is licensed for Intune, and
 the list price of paid licenses that look unused.
 
-**Status:** run against a small test tenant in Windows PowerShell 5.1 and in PowerShell 7 on macOS
-(one Entra-joined and one registered device). Hybrid-joined and stale devices are tested with
-made-up data only.
-
 ## Run it
 
 ```powershell
