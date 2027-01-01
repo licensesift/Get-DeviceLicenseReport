@@ -1,8 +1,24 @@
+<#PSScriptInfo
+.VERSION 1.0.0
+.GUID 75d13506-e68b-4b9b-8a34-0bdfe2df8d89
+.AUTHOR LicenseSift
+.COPYRIGHT (c) 2026 LicenseSift
+.TAGS Intune EntraID Microsoft365 MicrosoftGraph Licensing Devices Report PSEdition_Desktop PSEdition_Core
+.LICENSEURI https://github.com/licensesift/Get-DeviceLicenseReport/blob/main/LICENSE
+.PROJECTURI https://github.com/licensesift/Get-DeviceLicenseReport
+.RELEASENOTES First release on PowerShell Gallery.
+#>
+
+#Requires -Modules Microsoft.Graph.Authentication
+
 <#
 .SYNOPSIS
     Joins Entra ID devices, Intune devices and Microsoft 365 licenses into one report.
 
 .DESCRIPTION
+    Shows who has each device, how it is joined, whether that user is licensed for Intune,
+    and the list price of paid licenses that look unused.
+
     Read-only. Sends only GET requests to Microsoft Graph (some inside a $batch call)
     and writes three CSV files to a local folder:
 
@@ -10,7 +26,8 @@
       license-waste.csv        users whose paid licenses look unused, with list price
       multi-device-users.csv   users who are primary user on two or more devices
 
-    Needs one module: Install-Module Microsoft.Graph.Authentication -Scope CurrentUser
+    Needs one module, which Install-Script adds for you. To add it yourself:
+    Install-Module Microsoft.Graph.Authentication -Scope CurrentUser
     Works in Windows PowerShell 5.1 and PowerShell 7.
 
 .PARAMETER StaleDays
@@ -429,10 +446,6 @@ function Write-Summary($Report, [int]$StaleDays) {
 }
 
 function Invoke-DeviceLicenseReport {
-    if (-not (Get-Command Invoke-MgGraphRequest -ErrorAction SilentlyContinue)) {
-        throw 'Microsoft.Graph.Authentication is missing. Run: Install-Module Microsoft.Graph.Authentication -Scope CurrentUser'
-    }
-
     # -ContextScope Process keeps the sign-in out of the token cache on disk.
     $connect = @{ Scopes = $Scopes; ContextScope = 'Process'; NoWelcome = $true }
     if ($TenantId) { $connect.TenantId = $TenantId }
