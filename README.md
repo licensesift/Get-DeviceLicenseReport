@@ -7,6 +7,16 @@ the list price of paid licenses that look unused.
 ## Run it
 
 ```powershell
+Install-Script Get-DeviceLicenseReport -Scope CurrentUser
+Get-DeviceLicenseReport.ps1
+```
+
+That installs it from [PowerShell Gallery](https://www.powershellgallery.com/packages/Get-DeviceLicenseReport),
+along with the Microsoft module it needs. If PowerShell can't find the script afterwards, open a new window.
+
+Or download the file and run it yourself:
+
+```powershell
 Install-Module Microsoft.Graph.Authentication -Scope CurrentUser
 Unblock-File .\Get-DeviceLicenseReport.ps1   # only if you downloaded it with a browser
 .\Get-DeviceLicenseReport.ps1
